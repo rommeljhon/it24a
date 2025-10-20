@@ -13,7 +13,7 @@
      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
      crossorigin=""></script>
 
-     <style>#map { height: 180px; }</style>
+     <style>#map { height: 400px; }</style>
 
 
 </head>
@@ -23,6 +23,8 @@
     
 </body>
 <script>
+
+
     var map = L.map('map').setView([51.505, -0.09], 13);
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -36,5 +38,31 @@ const popupContent =`{dogeImage}<b>Hello world!</b><br>I am a popup.`;
 
 marker.bindPopup(popupContent).openPopup();
 
+function initMap(mapDataUrl){
+    
+    var map = L.map ('map').setView([8.360053042057906, 124.86834154336846], 17);
+
+    L.tileLayer('https://tile.openstreet.org/{z}/{x}/{y}.png',{
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetmap</a>'
+    }).addTo(map);
+
+    fetch(mapDataUrl)
+        .then(response => response.json())
+        .then(data =>{
+            data.ForEach(pin=>{
+                const marker = L.marker([pin.lat,pin.lng]).addTo(map);
+                const img = "<img scr = 'pin.img' class=popup-image>";
+                marker.bindPopup(`${img}<br><b> ${pin.title} </b><br> ${pin.description}`);
+                    console.log(`${pin.name} Loaded ` +Date());
+                    
+            })
+        })
+        .catch(err=>console.error('Error loading JSON:',err));
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+    initMap('maps.json');
+})
 </script>
 </html>
