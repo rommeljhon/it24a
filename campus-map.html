@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+     <!-- Make sure you put this AFTER Leaflet's CSS -->
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+
+     <style>
+        #map { height: 400; }
+        .popup-image {
+            max-width: 200px;
+            height: auto
+        }
+     </style>
+
+</head>
+<body>
+    <h1>Basic Map</h1>
+    <div id="map"></div>
+    
+</body>
+</script>
+
+function initMap(mapDataUrl){
+    var map = L.map('map').setView([8.36005304205709, 124.86834154336864], 17);
+    const OpenstreetMap =  L.tileLayer('https://tile.openstreet.org/{z}/{x}/{y}.png',{
+    maxzoom 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetmap</a>'
+});
+const satelite = L.tilelayer{
+
+    
+}
+
+}
